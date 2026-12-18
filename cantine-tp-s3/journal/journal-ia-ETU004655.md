@@ -4,8 +4,8 @@
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : RAKOTONANAHARY Herinirina Vanilla
+- **Numéro d'étudiant** : ETU004655
 
 ## Usages de l'IA
 
@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 |18/12/2026 |ChatGPT |creation ToDoList |gardee | | |
 | 2 | | | | | | |
 
 ## Bilan personnel
