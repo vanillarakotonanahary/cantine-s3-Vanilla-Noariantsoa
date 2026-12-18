@@ -89,12 +89,12 @@ tous les regles sont dans src/Validation.php car il est plus facile de stocker t
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Parce que les controles du navigateur peuvent etre contournes. Il faut donc ausso verifier les donnees cote serveur pour garantir leur validite
+2. Dans la requete SQL de R4, avec WHERE statut = 'confirmee'. Si on oubliait cette condition, les reservation annulees seraient encore comptabilise et Mme Hanta pourrait croire que la capacite est depassee
+3. Pour afficher un message d'erreur clair et coherent. Par exemple, si le nombre de couverts est invalide et que la date est trop proche, R1 s'affiche en premier car elle est verifiee avant R3.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Parce que les nombres avec virgule peut provoquer des erreurs de precision. En PHP, 0,1 + 0,2 == 0,3 retourne false. Utiliser des entiers en Ariary evite ces probleme de calcul
+2. Pour conserver l'historique. Une suppression fait perdre la date de reservation et le montant initial paye
+3. Cela permet de tester facilement different dates sans modifier l'horloge du serveur. On peut aussi reproduire le meme test a tout moment et obtenir les memes resultats.

@@ -92,6 +92,46 @@ class Validation {
             }
         
             return null;
-        }        
-
+        }  
+        
+        public function annulerR8(PDO $pdo, int $id, string $dateJour): ?string
+        {
+            $req = $pdo->prepare("SELECT * FROM reservations WHERE id = ?");
+            $req->execute([$id]);
+            $reservation = $req->fetch();
+        
+            if (!$reservation) {
+                return "Réservation inconnue";
+            } elseif ($reservation['statut'] === 'annulee') {
+                return "Cette réservation est déjà annulée.";
+            }
+        
+            $ecart = (strtotime($reservation['date_debut']) - strtotime($dateJour)) / 86400;
+        
+            if ($ecart < 0) {
+                return "Annulation refusée : la réservation a déjà commencé.";
+            }
+        
+            if ($ecart >= 7) {
+                $pourcentage = 100;
+            } elseif ($ecart >= 3) {
+                $pourcentage = 50;
+            } else {
+                $pourcentage = 0;
+            }
+        
+            $remboursement = (int) ($reservation['montant'] * $pourcentage / 100);
+        
+            $req = $pdo->prepare("
+                UPDATE reservations
+                SET statut = 'annulee',
+                    date_annulation = ?,
+                    remboursement = ?
+                WHERE id = ?
+            ");
+        
+            $req->execute([$dateJour, $remboursement, $id]);
+        
+            return "Réservation annulée. Remboursement : " . $remboursement . " Ar.";
+        }
     }

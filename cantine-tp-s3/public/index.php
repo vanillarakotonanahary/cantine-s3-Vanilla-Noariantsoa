@@ -124,4 +124,36 @@ Flight::route('POST /reserver', function(){
 
 });
 
+Flight::route('POST /annuler/@id', function($id) {
+
+    $request = Flight::request();
+    $donnees = $request->data->getData();
+
+    $pdo = Database::connexion();
+
+    $validation = new Validation();
+
+    $message = $validation->annulerR8(
+        $pdo,
+        (int) $id,
+        $donnees['date_jour']
+    );
+
+    $type = 'erreur';
+
+    if (strpos($message, 'annulée') !== false) {
+        $type = 'succes';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $donnees['date_jour']
+    ]);
+
+});
+
 Flight::start();
