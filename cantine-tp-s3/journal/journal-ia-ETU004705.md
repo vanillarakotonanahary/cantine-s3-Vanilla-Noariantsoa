@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 18-12-26  14:50 | Claude| fonction php pour mesurer la longeur d'un string et pour verifier si un nombre est un entier | gardée | | |
-| 2 | | | | | | |
+| 1 | 18-12-26  14:50 | Claude| fonction php pour mesurer la longeur d'un string et pour verifier si un nombre est un entier | gardée | | 7a601ab|
+| 2 | 18-12-26  15:15 | Claude | fonction php pour verifier le format d'une date| modifiée| | 7a601ab|
 
 ## Bilan personnel
 

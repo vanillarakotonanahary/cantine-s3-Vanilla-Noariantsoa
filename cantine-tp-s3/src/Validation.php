@@ -28,7 +28,6 @@ class Validation {
 
         public function validerR2(string $dateDebut, string $dateFin): ?string
         {
-            // Vérifier le format et la validité des dates
             $debut = \DateTime::createFromFormat('!Y-m-d', $dateDebut);
             $fin = \DateTime::createFromFormat('!Y-m-d', $dateFin);
 
