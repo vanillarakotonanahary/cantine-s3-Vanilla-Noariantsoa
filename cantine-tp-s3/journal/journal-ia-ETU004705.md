@@ -4,8 +4,8 @@
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : ANDRIANKIRIJA Zo Noariantsoa
+- **Numéro d'étudiant** : ETU004705
 
 ## Usages de l'IA
 
@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 18-12-26  14:50 | Claude| fonction php pour mesurer la longeur d'un string et pour verifier si un nombre est un entier | gardée | | |
 | 2 | | | | | | |
 
 ## Bilan personnel

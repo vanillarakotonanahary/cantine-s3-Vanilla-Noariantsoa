@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -29,7 +30,37 @@ Flight::route('POST /reserver', function(){
 
     $pdo = Database::connexion();
 
-    $sql = "INSERT INTO reservations 
+    $validation = new Validation();
+
+    $erreur = $validation->validerR1($pdo,$donnees['client'],$donnees['couverts'],$donnees['menu']);
+
+    if ($erreur != null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour']
+        ]);
+        return;
+    }
+
+    $erreur = $validation->validerR2($donnees['date_debut'],$donnees['date_fin']);
+
+    if ($erreur != null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour']
+        ]);
+        return;
+    }
+
+    $sql = "INSERT INTO reservations
     (client, menu, couverts, date_debut, date_fin, montant, date_reservation)
     VALUES (?, ?, ?, ?, ?, 0, ?)"; //montant = 0
 
