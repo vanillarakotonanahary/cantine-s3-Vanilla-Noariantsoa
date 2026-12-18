@@ -54,4 +54,44 @@ class Validation {
             return null;
         }
 
+       
+        public function validerR3(string $dateDebut, string $dateJour): ?string
+        {
+            $dateMinimum = date('Y-m-d', strtotime($dateJour . ' +2 days'));
+        
+            if ($dateDebut < $dateMinimum) {
+                return "R3 : Le premier jour doit être au moins 2 jours après la date du jour";
+            }
+        
+            return null;
+        }
+
+        public function validerR4(PDO $pdo, string $dateDebut, string $dateFin, string $couverts): ?string
+        {
+            $date = $dateDebut;
+        
+            while ($date <= $dateFin) {
+        
+                $req = $pdo->prepare("
+                    SELECT COALESCE(SUM(couverts), 0)
+                    FROM reservations
+                    WHERE statut = 'confirmee'
+                    AND date_debut <= ?
+                    AND date_fin >= ?
+                ");
+        
+                $req->execute([$date, $date]);
+        
+                $total = $req->fetchColumn();
+        
+                if ($total + $couverts > 120) {
+                    return "R4 : Capacité maximale de 120 couverts dépassée le " . $date;
+                }
+        
+                $date = date('Y-m-d', strtotime($date . ' +1 day'));
+            }
+        
+            return null;
+        }        
+
     }

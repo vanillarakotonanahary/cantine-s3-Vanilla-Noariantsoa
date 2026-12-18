@@ -82,6 +82,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
 
+tous les regles sont dans src/Validation.php car il est plus facile de stocker toutes ces fonctions dans une meme source puis la meme route dans index.php
 ---
 
 ## Réponses aux questions de réflexion

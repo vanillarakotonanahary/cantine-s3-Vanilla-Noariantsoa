@@ -14,9 +14,12 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 |18/12/2026 |ChatGPT |creation ToDoList |gardee | | |
-| 2 | | | | | | |
+| 2 |18/12/2026 |ChatGPT |difference entre render et redirect |gardee | | |
+| 3 |18/12/2026 |ChatGPT |utilisation de la fonction strtotime() |gardee | | |
 
 ## Bilan personnel
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
 - Une partie de mon code que je sais expliquer sans l'aide de l'IA :
+    - creation route post/reserver
+    - fonction validerR3

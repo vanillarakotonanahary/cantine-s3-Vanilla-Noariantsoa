@@ -60,6 +60,44 @@ Flight::route('POST /reserver', function(){
         return;
     }
 
+    // Vérification R3
+    $erreur = $validation->validerR3(
+        $donnees['date_debut'],
+        $donnees['date_jour']
+    );
+
+    if ($erreur != null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour']
+        ]);
+        return;
+    }
+
+    // Vérification R4
+    $erreur = $validation->validerR4(
+        $pdo,
+        $donnees['date_debut'],
+        $donnees['date_fin'],
+        $donnees['couverts']
+    );
+
+    if ($erreur != null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour']
+        ]);
+        return;
+    }
+
     $sql = "INSERT INTO reservations
     (client, menu, couverts, date_debut, date_fin, montant, date_reservation)
     VALUES (?, ?, ?, ?, ?, 0, ?)"; //montant = 0
