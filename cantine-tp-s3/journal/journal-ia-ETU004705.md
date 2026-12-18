@@ -15,7 +15,8 @@ Une ligne par demande.
 |---|---|---|---|---|---|---|
 | 1 | 18-12-26  14:50 | Claude| fonction php pour mesurer la longeur d'un string et pour verifier si un nombre est un entier | gardée | | 7a601ab|
 | 2 | 18-12-26  15:15 | Claude | fonction php pour verifier le format d'une date| modifiée| | 7a601ab|
-
+| 3 | 18-12-26  16:00 | Claude | comment faire pour calculer l'ecart entre deux dates | gardée| | |
+| 4 | 18-12-26  16:30 | Claude | comment utiliser intdiv | modifiée| | |
 ## Bilan personnel
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :

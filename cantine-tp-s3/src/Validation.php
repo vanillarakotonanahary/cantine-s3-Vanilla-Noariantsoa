@@ -54,7 +54,7 @@ class Validation {
             return null;
         }
 
-       
+
         public function validerR3(string $dateDebut, string $dateJour): ?string
         {
             $dateMinimum = date('Y-m-d', strtotime($dateJour . ' +2 days'));
